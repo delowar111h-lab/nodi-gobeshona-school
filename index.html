@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন, ফরিদপুর</title>
+<meta name="description" content="নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন, ফরিদপুর — স্কুল পরিচিতি, নোটিশ বোর্ড ও অনলাইন ভর্তি আবেদন ফরম।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f7f4; --surface:#ffffff; --surface2:#e8f2ec;
+    --ink:#14261d; --muted:#4c6257; --line:#cfe0d5;
+    --green:#0b5d3b; --green2:#083f28; --teal:#0e7c86; --amber:#e8a020;
+    --amber-ink:#7a5200; --amber-bg:#fdf3dc;
+    --err:#b3261e; --ok:#0b5d3b;
+    --shadow:0 10px 30px rgba(8,63,40,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1712; --surface:#16241b; --surface2:#1c2f23;
+      --ink:#eef6f0; --muted:#a9c2b2; --line:#2c4536;
+      --green:#2f9e68; --green2:#0a2e1e; --teal:#35b6c2; --amber:#f0b23e;
+      --amber-ink:#ffd98a; --amber-bg:#2e2712;
+      --err:#ff9d94; --ok:#5fd39a;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    font-size:19px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{line-height:1.3;margin:0}
+  a{color:var(--green)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--green2) 0%,var(--green) 55%,var(--teal) 130%);
+    color:#fff; padding:44px 0 0; overflow:hidden; position:relative;
+  }
+  .hero .crest{
+    width:84px;height:84px;border:3px solid rgba(255,255,255,.85);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+    background:rgba(255,255,255,.10);
+  }
+  .hero h1{font-size:clamp(30px,6.2vw,46px);font-weight:700}
+  .hero .place{font-size:clamp(19px,3.4vw,24px);opacity:.92;margin-top:4px}
+  .hero .tag{margin-top:14px;font-size:19px;opacity:.95;max-width:640px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:54px;padding:12px 26px;border-radius:14px;border:2px solid transparent;
+    font:inherit;font-weight:700;font-size:19px;cursor:pointer;text-decoration:none;
+  }
+  .btn-amber{background:var(--amber);color:#2b1d00}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+  .btn-green{background:var(--green);color:#fff;width:100%}
+  .btn-outline{background:var(--surface);color:var(--green);border-color:var(--green)}
+  .btn:active{transform:translateY(1px)}
+  .waves{display:block;width:100%;height:52px;margin-bottom:-1px}
+
+  /* ---------- Sections ---------- */
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec-head .bar{width:8px;height:34px;border-radius:4px;background:var(--amber);flex:none}
+  .sec-head h2{font-size:clamp(25px,4.6vw,32px);font-weight:700}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .placeholder{color:var(--muted)}
+  .facts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+  @media(min-width:640px){.facts{grid-template-columns:1fr 1fr}}
+  .fact{background:var(--surface2);border-radius:14px;padding:14px 18px}
+  .fact .k{font-size:16px;color:var(--muted);font-weight:600}
+  .fact .v{font-size:20px;font-weight:600}
+
+  /* Notice board */
+  .notice{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}
+  .notice:last-child{border-bottom:none;padding-bottom:4px}
+  .notice:first-child{padding-top:4px}
+  .notice .pin{
+    flex:none;width:48px;height:48px;border-radius:12px;background:var(--amber-bg);
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+  }
+  .notice h3{font-size:21px;font-weight:600}
+  .notice p{color:var(--muted);margin:2px 0 0;font-size:18px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .step .num{
+    width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;margin-bottom:12px;
+  }
+  .step h3{font-size:21px;margin-bottom:6px}
+  .step p{margin:0;color:var(--muted);font-size:18px}
+
+  /* ---------- Form ---------- */
+  .field{margin-bottom:20px}
+  label{display:block;font-weight:600;font-size:19px;margin-bottom:7px}
+  label .req{color:var(--err)}
+  input,select,textarea{
+    width:100%;font:inherit;font-size:19px;color:var(--ink);
+    background:var(--surface);border:2px solid var(--line);border-radius:12px;
+    padding:13px 15px;min-height:56px;
+  }
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+  input.invalid,select.invalid{border-color:var(--err)}
+  .hint{font-size:16px;color:var(--muted);margin-top:5px}
+  .err-text{display:none;color:var(--err);font-size:17px;font-weight:600;margin-top:5px}
+  .err-text.show{display:block}
+  .grid2{display:grid;grid-template-columns:1fr;gap:0 18px}
+  @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+  .note-box{
+    background:var(--amber-bg);color:var(--amber-ink);border-radius:14px;
+    padding:16px 20px;font-size:18px;margin:6px 0 22px;
+  }
+
+  /* ---------- Invoice ---------- */
+  #invoiceSection{display:none}
+  .invoice{
+    background:var(--surface);border:2px solid var(--green);border-radius:18px;
+    padding:28px 24px;box-shadow:var(--shadow);
+  }
+  .invoice .inv-head{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:16px;margin-bottom:16px}
+  .invoice .inv-head h3{font-size:25px}
+  .invoice .inv-head p{margin:2px 0;color:var(--muted)}
+  .app-no{
+    display:inline-block;margin-top:10px;background:var(--surface2);color:var(--green);
+    font-weight:700;font-size:23px;letter-spacing:.5px;padding:8px 22px;border-radius:12px;
+  }
+  @media (prefers-color-scheme: dark){.app-no{color:var(--ok)}}
+  table{width:100%;border-collapse:collapse;font-size:18.5px}
+  td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.k{color:var(--muted);font-weight:600;width:44%}
+  td.v{font-weight:600;word-break:break-word}
+  tr.total td{border-bottom:none;font-size:21px;font-weight:700;padding-top:14px}
+  .status{
+    display:inline-block;background:var(--amber-bg);color:var(--amber-ink);
+    font-weight:700;padding:3px 16px;border-radius:999px;font-size:17px;
+  }
+  .inv-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+  @media(min-width:640px){.inv-actions{grid-template-columns:1fr 1fr}}
+  .success-msg{
+    display:flex;gap:12px;align-items:flex-start;background:var(--surface2);
+    border-radius:14px;padding:16px 20px;margin-bottom:18px;font-size:18.5px;
+  }
+  .success-msg .tick{font-size:28px;line-height:1.2}
+
+  footer{
+    margin-top:52px;background:var(--green2);color:#dcefe2;padding:34px 0 40px;font-size:18px;
+  }
+  footer .fname{font-size:22px;font-weight:700;color:#fff}
+  footer p{margin:6px 0}
+  footer .small{opacity:.75;font-size:16px;margin-top:16px}
+
+  /* bKash payment */
+  .bkash-box{margin-top:20px;border:2px solid #e2136e;border-radius:16px;padding:20px;background:var(--surface)}
+  .bkash-box h3{color:#e2136e;font-size:23px;margin-bottom:10px}
+  .bkash-num{font-size:30px;font-weight:700;letter-spacing:1px;text-align:center;background:#fde7f1;color:#a30e50;border-radius:12px;padding:10px;margin:12px 0}
+  @media (prefers-color-scheme: dark){.bkash-num{background:#3a1224;color:#ff8fbf}}
+  .bkash-box ol{margin:8px 0 16px;padding-left:24px}
+  .bkash-box li{margin-bottom:6px}
+  .status-pending{display:none;background:var(--amber-bg);color:var(--amber-ink);font-weight:700;border-radius:12px;padding:14px 18px;margin-top:14px}
+  .status-pending.show{display:block}
+  @media print{
+    body{background:#fff}
+    .hero,section,footer,.inv-actions{display:none!important}
+    #invoiceSection{display:block!important;padding:0}
+    .invoice{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crest" aria-hidden="true">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+        <path d="M26 12c-4-3.2-9-4.5-15-4.5v28c6 0 11 1.3 15 4.5 4-3.2 9-4.5 15-4.5v-28c-6 0-11 1.3-15 4.5Z" fill="#fff" opacity=".95"/>
+        <path d="M26 12v28" stroke="#0b5d3b" stroke-width="2.4"/>
+        <path d="M7 44c4-2.6 8-2.6 12 0s8 2.6 12 0 8-2.6 12 0" stroke="#f0b23e" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <h1>নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন</h1>
+    <p class="place">ফরিদপুর</p>
+    <p class="tag">ষষ্ঠ থেকে দশম শ্রেণি পর্যন্ত ভর্তির আবেদন এখন অনলাইনেই করা যাবে। নিচের ফরমটি পূরণ করুন, সঙ্গে সঙ্গে Application No ও ভর্তি ফির ইনভয়েস পেয়ে যাবেন।</p>
+    <div class="hero-actions">
+      <a class="btn btn-amber" href="#admission">✍️ অনলাইন ভর্তি আবেদন</a>
+      <a class="btn btn-ghost" href="#notice">📢 নোটিশ বোর্ড</a>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30 C 180 6, 360 52, 540 32 C 720 12, 900 50, 1080 30 C 1220 15, 1360 38, 1440 26 L1440 52 L0 52 Z" fill="var(--bg)" opacity=".55"/>
+    <path d="M0 40 C 200 20, 420 52, 660 38 C 900 24, 1140 50, 1440 36 L1440 52 L0 52 Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+
+  <!-- পরিচিতি -->
+  <section id="about">
+    <div class="sec-head"><span class="bar"></span><h2>স্কুল পরিচিতি</h2></div>
+    <div class="card">
+      <p><strong>নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন</strong> ফরিদপুরে অবস্থিত একটি মাধ্যমিক বিদ্যালয়। এখানে ষষ্ঠ থেকে দশম শ্রেণি পর্যন্ত শিক্ষার্থীদের পাঠদান করা হয়।</p>
+      <p class="placeholder">স্কুলের বিস্তারিত পরিচিতি, ইতিহাস ও প্রধান শিক্ষক: মোহাম্মদ এমদাদুল আলম খান (Emdadaul Alam Khan)</p>
+      <div class="facts">
+        <div class="fact"><div class="k">শ্রেণি</div><div class="v">ষষ্ঠ – দশম</div></div>
+        <div class="fact"><div class="k">অবস্থান</div><div class="v">ফরিদপুর</div></div>
+        <div class="fact"><div class="k">প্রধান শিক্ষক: মোহাম্মদ এমদাদুল আলম খান (Emdadaul Alam Khan)</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
+        <div class="fact"><div class="k">EIIN নম্বর</div><div class="v">108736</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- নোটিশ বোর্ড -->
+  <section id="notice">
+    <div class="sec-head"><span class="bar"></span><h2>নোটিশ বোর্ড</h2></div>
+    <div class="card">
+      <div class="notice">
+        <div class="pin" aria-hidden="true">📢</div>
+        <div>
+          <h3>অনলাইন ভর্তি আবেদন চালু হয়েছে</h3>
+          <p>ষষ্ঠ থেকে দশম শ্রেণিতে ভর্তির জন্য এই ওয়েবসাইট থেকে অনলাইনে আবেদন করা যাবে। আবেদনের পর Application No ও ইনভয়েস সংরক্ষণ করে রাখুন।</p>
+        </div>
+      </div>
+      <div class="notice">
+        <div class="pin" aria-hidden="true">📌</div>
+        <div>
+          <h3>নতুন নোটিশ শীঘ্রই আসছে</h3>
+          <p class="placeholder">ভর্তির সময়সূচি, ফি ও অন্যান্য নোটিশ প্রকাশিত হলে এখানে দেখা যাবে।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ভর্তির ধাপ -->
+  <section>
+    <div class="sec-head"><span class="bar"></span><h2>ভর্তি হবেন যেভাবে</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">১</div>
+        <h3>ফরম পূরণ করুন</h3>
+        <p>শিক্ষার্থী ও অভিভাবকের তথ্য দিয়ে নিচের অনলাইন ফরমটি পূরণ করে জমা দিন।</p>
+      </div>
+      <div class="step">
+        <div class="num">২</div>
+        <h3>Application No নিন</h3>
+        <p>জমা দিলেই Application No ও ভর্তি ফির ইনভয়েস তৈরি হবে। ডাউনলোড করে সংরক্ষণ করুন।</p>
+      </div>
+      <div class="step">
+        <div class="num">৩</div>
+        <h3>ফি পরিশোধ করুন</h3>
+        <p>ইনভয়েসে দেওয়া bKash নম্বরে মোট ২,৫০০ টাকা Send Money করে TrxID বসান।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ভর্তি ফরম -->
+  <section id="admission">
+    <div class="sec-head"><span class="bar"></span><h2>অনলাইন ভর্তি আবেদন ফরম</h2></div>
+    <div class="card">
+      <form id="admissionForm" novalidate>
+        <div class="field">
+          <label for="studentName">শিক্ষার্থীর নাম <span class="req">*</span></label>
+          <input id="studentName" name="studentName" type="text" autocomplete="name" placeholder="যেমন: মোঃ রাফি হোসেন">
+          <p class="err-text" id="err-studentName">শিক্ষার্থীর নাম লিখুন।</p>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="dob">জন্ম তারিখ <span class="req">*</span></label>
+            <input id="dob" name="dob" type="date">
+            <p class="err-text" id="err-dob">সঠিক জন্ম তারিখ দিন।</p>
+          </div>
+          <div class="field">
+            <label for="className">কোন শ্রেণিতে ভর্তি হতে চান? <span class="req">*</span></label>
+            <select id="className" name="className">
+              <option value="">— শ্রেণি বেছে নিন —</option>
+              <option value="ষষ্ঠ">ষষ্ঠ শ্রেণি</option>
+              <option value="সপ্তম">সপ্তম শ্রেণি</option>
+              <option value="অষ্টম">অষ্টম শ্রেণি</option>
+              <option value="নবম">নবম শ্রেণি</option>
+              <option value="দশম">দশম শ্রেণি</option>
+            </select>
+            <p class="err-text" id="err-className">শ্রেণি বেছে নিন।</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="guardianName">অভিভাবকের নাম <span class="req">*</span></label>
+            <input id="guardianName" name="guardianName" type="text" placeholder="পিতা / মাতা / অভিভাবকের নাম">
+            <p class="err-text" id="err-guardianName">অভিভাবকের নাম লিখুন।</p>
+          </div>
+          <div class="field">
+            <label for="mobile">অভিভাবকের মোবাইল: 01719284916<span class="req">*</span></label>
+            <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="01XXXXXXXXX">
+            <p class="hint">১১ অঙ্কের মোবাইল: 01719284916</p>
+            <p class="err-text" id="err-mobile">সঠিক ১১ অঙ্কের মোবাইল: 01719284916</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)<span class="req">*</span></label>
+          <textarea id="address" name="address" placeholder="গ্রাম / মহল্লা, ইউনিয়ন / ওয়ার্ড, উপজেলা, জেলা"></textarea>
+          <p class="err-text" id="err-address">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)</p>
+        </div>
+
+        <div class="field">
+          <label for="prevSchool">পূর্ববর্তী স্কুলের নাম</label>
+          <input id="prevSchool" name="prevSchool" type="text" placeholder="আগে যে স্কুলে পড়তেন (থাকলে)">
+        </div>
+
+        <div class="note-box">
+          ℹ️ ফরম জমা দিলে Application No ও ইনভয়েস তৈরি হবে। ভর্তি ফি ২০০ টাকা + সেশন চার্জ ২,৩০০ টাকা = মোট ২,৫০০ টাকা bKash-এ Send Money করে TrxID বসাতে হবে।
+        </div>
+
+        <button class="btn btn-green" type="submit">আবেদন জমা দিন ✅</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ইনভয়েস -->
+  <section id="invoiceSection" aria-live="polite">
+    <div class="sec-head"><span class="bar"></span><h2>আপনার ইনভয়েস</h2></div>
+    <div class="success-msg">
+      <span class="tick" aria-hidden="true">🎉</span>
+      <div><strong>আবেদন তৈরি হয়েছে!</strong> নিচের Application No ও ইনভয়েসটি ডাউনলোড করে সংরক্ষণ করুন। ভর্তি সম্পন্ন করতে নিচের bKash নম্বরে টাকা পাঠিয়ে TrxID বসান।</div>
+    </div>
+    <div class="invoice" id="invoiceCard">
+      <div class="inv-head">
+        <h3>নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন</h3>
+        <p>ফরিদপুর</p>
+        <p><strong>ভর্তি আবেদনের ইনভয়েস</strong></p>
+        <span class="app-no" id="invAppNo">—</span>
+        <p id="invDate" style="margin-top:8px"></p>
+      </div>
+      <table>
+        <tr><td class="k">শিক্ষার্থীর নাম</td><td class="v" id="invStudent"></td></tr>
+        <tr><td class="k">জন্ম তারিখ</td><td class="v" id="invDob"></td></tr>
+        <tr><td class="k">শ্রেণি</td><td class="v" id="invClass"></td></tr>
+        <tr><td class="k">অভিভাবকের নাম</td><td class="v" id="invGuardian"></td></tr>
+        <tr><td class="k">মোবাইল: 01719284916</td><td class="v" id="invMobile"></td></tr>
+        <tr><td class="k">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)</td><td class="v" id="invAddress"></td></tr>
+        <tr id="invPrevRow"><td class="k">পূর্ববর্তী স্কুল</td><td class="v" id="invPrev"></td></tr>
+        <tr><td class="k">ভর্তি ফি</td><td class="v">৳২০০</td></tr>
+        <tr><td class="k">সেশন চার্জ</td><td class="v">৳২,৩০০</td></tr>
+        <tr><td class="k">পেমেন্টের অবস্থা</td><td class="v"><span class="status" id="payStatus">অপরিশোধিত</span></td></tr>
+        <tr class="total"><td>সর্বমোট প্রদেয়</td><td id="invTotal"></td></tr>
+      </table>
+      <div class="bkash-box">
+        <h3>💳 bKash-এ টাকা পাঠান (Send Money)</h3>
+        <p>মোট <strong>২,৫০০ টাকা</strong> (ভর্তি ফি ২০০ + সেশন চার্জ ২,৩০০) নিচের নম্বরে <strong>Send Money</strong> করুন:</p>
+        <div class="bkash-num">01796281087</div>
+        <ol>
+          <li>bKash অ্যাপ খুলে <strong>Send Money</strong> বেছে নিন</li>
+          <li>নম্বর <strong>01796281087</strong> দিয়ে <strong>২,৫০০ টাকা</strong> পাঠান</li>
+          <li>পাঠানোর পর পাওয়া <strong>TrxID</strong> নিচের ঘরে বসিয়ে জমা দিন</li>
+        </ol>
+        <div class="field" style="margin-bottom:12px">
+          <label for="trxId">TrxID (লেনদেন নম্বর) <span class="req">*</span></label>
+          <input id="trxId" type="text" autocomplete="off" autocapitalize="characters" placeholder="যেমন: DLU3JHI8RT" style="text-transform:uppercase">
+          <p class="err-text" id="err-trxId">সঠিক TrxID বসান (bKash থেকে পাওয়া লেনদেন নম্বর)।</p>
+        </div>
+        <button class="btn" id="trxBtn" type="button" style="background:#e2136e;color:#fff;width:100%">TrxID জমা দিন ✅</button>
+        <div class="status-pending" id="trxPending" role="status"></div>
+      </div>
+    </div>
+    <div class="inv-actions">
+      <button class="btn btn-green" id="downloadBtn" type="button">⬇️ ইনভয়েস ডাউনলোড করুন</button>
+      <button class="btn btn-outline" id="againBtn" type="button">আরেকটি আবেদন করুন</button>
+    </div>
+  </section>
+
+  <!-- যোগাযোগ -->
+  <section id="contact">
+    <div class="sec-head"><span class="bar"></span><h2>যোগাযোগ</h2></div>
+    <div class="card">
+      <div class="facts" style="margin-top:0">
+        <div class="fact"><div class="k">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)</div><div class="v">নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন, ফরিদপুর</div></div>
+        <div class="fact"><div class="k">মোবাইল: 01719284916</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
+        <div class="fact"><div class="k">ই-মেইল: ngib108736@gmail.com</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
+        <div class="fact"><div class="k">অফিস সময়</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন</p>
+    <p>ফরিদপুর</p>
+    <p class="small">© <span id="year"></span> নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন। সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<script>
+  // ===== স্কুল কর্তৃপক্ষের জন্য: ভর্তি ফি নির্ধারণ হলে এখানে টাকার পরিমাণ বসান (যেমন 850) =====
+  var ADMISSION_FEE = 200;      // ভর্তি ফি (টাকা)
+  var SESSION_CHARGE = 2300;    // সেশন চার্জ (টাকা)
+  var BKASH_NUMBER = "01796281087"; // personal bKash (Send Money)
+
+  var bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  function toBn(str){ return String(str).replace(/[0-9]/g, function(d){ return bnDigits[d]; }); }
+  var bnMonths = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  function bnDate(d){
+    return toBn(d.getDate()) + " " + bnMonths[d.getMonth()] + " " + toBn(d.getFullYear());
+  }
+
+  document.getElementById("year").textContent = toBn(new Date().getFullYear());
+
+  var form = document.getElementById("admissionForm");
+  var lastInvoice = null;
+
+  function setError(id, bad){
+    var input = document.getElementById(id);
+    var err = document.getElementById("err-" + id);
+    if (input) input.classList.toggle("invalid", bad);
+    if (err) err.classList.toggle("show", bad);
+    return !bad;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var student = document.getElementById("studentName").value.trim();
+    var dobVal  = document.getElementById("dob").value;
+    var cls     = document.getElementById("className").value;
+    var guardian= document.getElementById("guardianName").value.trim();
+    var mobile  = document.getElementById("mobile").value.trim().replace(/[\s-]/g, "");
+    var address = document.getElementById("address").value.trim();
+    var prev    = document.getElementById("prevSchool").value.trim();
+
+    var dob = dobVal ? new Date(dobVal + "T00:00:00") : null;
+    var now = new Date();
+    var dobOk = !!dob && !isNaN(dob) && dob < now && dob.getFullYear() > now.getFullYear() - 30;
+
+    var ok = true;
+    ok = setError("studentName", student.length < 3) && ok;
+    ok = setError("dob", !dobOk) && ok;
+    ok = setError("className", !cls) && ok;
+    ok = setError("guardianName", guardian.length < 3) && ok;
+    ok = setError("mobile", !/^01[3-9]\d{8}$/.test(mobile)) && ok;
+    ok = setError("address", address.length < 5) && ok;
+
+    if (!ok){
+      var firstBad = form.querySelector(".invalid");
+      if (firstBad) firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+
+    // Application No: NRIB-বছর-৬ অঙ্কের নম্বর
+    var rand = Math.floor(100000 + Math.random() * 900000);
+    var appNo = "NRIB-" + now.getFullYear() + "-" + rand;
+    var totalFee = ADMISSION_FEE + SESSION_CHARGE;
+    var feeText = "৳" + toBn(totalFee.toLocaleString("en-IN"));
+
+    lastInvoice = {
+      appNo: appNo, date: bnDate(now), student: student, dob: bnDate(dob),
+      cls: cls + " শ্রেণি", guardian: guardian, mobile: mobile,
+      address: address, prev: prev, fee: feeText
+    };
+
+    document.getElementById("invAppNo").textContent = "Application No: " + appNo;
+    document.getElementById("invDate").textContent = "আবেদনের তারিখ: " + lastInvoice.date;
+    document.getElementById("invStudent").textContent = student;
+    document.getElementById("invDob").textContent = lastInvoice.dob;
+    document.getElementById("invClass").textContent = lastInvoice.cls;
+    document.getElementById("invGuardian").textContent = guardian;
+    document.getElementById("invMobile").textContent = toBn(mobile);
+    document.getElementById("invAddress").textContent = address;
+    document.getElementById("invPrevRow").style.display = prev ? "" : "none";
+    document.getElementById("invPrev").textContent = prev;
+    document.getElementById("invTotal").textContent = feeText;
+    // নতুন আবেদনে আগের TrxID অবস্থা পরিষ্কার
+    document.getElementById("trxId").value = "";
+    document.getElementById("trxPending").classList.remove("show");
+    document.getElementById("payStatus").textContent = "অপরিশোধিত";
+
+    var sec = document.getElementById("invoiceSection");
+    sec.style.display = "block";
+    sec.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  // টাইপ করার সঙ্গে সঙ্গে ভুলের চিহ্ন সরিয়ে দেওয়া
+  ["studentName","dob","className","guardianName","mobile","address"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){ setError(id, false); });
+    document.getElementById(id).addEventListener("change", function(){ setError(id, false); });
+  });
+
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    if (!lastInvoice) return;
+    var lines = [
+      "নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন, ফরিদপুর",
+      "ভর্তি আবেদনের ইনভয়েস",
+      "----------------------------------------",
+      "Application No : " + lastInvoice.appNo,
+      "আবেদনের তারিখ  : " + lastInvoice.date,
+      "শিক্ষার্থীর নাম : " + lastInvoice.student,
+      "জন্ম তারিখ     : " + lastInvoice.dob,
+      "শ্রেণি         : " + lastInvoice.cls,
+      "অভিভাবকের নাম : " + lastInvoice.guardian,
+      "মোবাইল: 01719284916
+      "ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)
+    ];
+    if (lastInvoice.prev) lines.push("পূর্ববর্তী স্কুল : " + lastInvoice.prev);
+    lines.push(
+      "----------------------------------------",
+      "ভর্তি ফি       : ৳২০০",
+      "সেশন চার্জ     : ৳২,৩০০",
+      "সর্বমোট        : " + lastInvoice.fee,
+      "পেমেন্টের অবস্থা: " + (lastInvoice.trxId ? "পেমেন্ট যাচাইয়ের অপেক্ষায় (TrxID: " + lastInvoice.trxId + ")" : "অপরিশোধিত"),
+      "",
+      "bKash (Send Money): " + BKASH_NUMBER,
+      "মোট ২,৫০০ টাকা পাঠিয়ে TrxID ওয়েবসাইটে বসান।",
+      "Application No টি সংরক্ষণ করুন।"
+    );
+    var blob = new Blob(["\ufeff" + lines.join("\n")], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "invoice-" + lastInvoice.appNo + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  document.getElementById("trxBtn").addEventListener("click", function(){
+    var trx = document.getElementById("trxId").value.trim().toUpperCase().replace(/\s/g,"");
+    var bad = !/^[A-Z0-9]{8,14}$/.test(trx);
+    document.getElementById("trxId").classList.toggle("invalid", bad);
+    document.getElementById("err-trxId").classList.toggle("show", bad);
+    if (bad) return;
+    if (lastInvoice) lastInvoice.trxId = trx;
+    document.getElementById("payStatus").textContent = "পেমেন্ট যাচাইয়ের অপেক্ষায়";
+    var box = document.getElementById("trxPending");
+    box.textContent = "⏳ পেমেন্ট যাচাইয়ের অপেক্ষায় — TrxID: " + trx + "। স্কুল অফিস যাচাই করে ভর্তি নিশ্চিত করবে। ইনভয়েসটি ডাউনলোড করে সংরক্ষণ করুন।";
+    box.classList.add("show");
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  document.getElementById("trxId").addEventListener("input", function(){
+    this.classList.remove("invalid");
+    document.getElementById("err-trxId").classList.remove("show");
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    form.reset();
+    document.getElementById("invoiceSection").style.display = "none";
+    document.getElementById("admission").scrollIntoView({behavior:"smooth"});
+  });
+</script>
+</body>
+</html>
