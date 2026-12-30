@@ -182,6 +182,14 @@
     #invoiceSection{display:block!important;padding:0}
     .invoice{box-shadow:none}
   }
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .photo-ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-align:center;padding:12px}
+  .photo-ph .ic{font-size:34px}
+  .hm{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .hm-photo{width:150px;height:180px;border:2px dashed var(--line);border-radius:14px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);text-align:center;padding:10px}
+  .hm-photo img,.photo-ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+  #photoPreview{max-width:160px;max-height:200px;border-radius:12px;display:none;margin-top:10px}
 </style>
 </head>
 <body>
@@ -216,11 +224,15 @@
     <div class="sec-head"><span class="bar"></span><h2>স্কুল পরিচিতি</h2></div>
     <div class="card">
       <p><strong>নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন</strong> ফরিদপুরে অবস্থিত একটি মাধ্যমিক বিদ্যালয়। এখানে ষষ্ঠ থেকে দশম শ্রেণি পর্যন্ত শিক্ষার্থীদের পাঠদান করা হয়।</p>
-      <p class="placeholder">স্কুলের বিস্তারিত পরিচিতি, ইতিহাস ও প্রধান শিক্ষক: মোহাম্মদ এমদাদুল আলম খান (Emdadaul Alam Khan)</p>
+      <p>প্রধান শিক্ষক: মোহাম্মদ এমদাদুল আলম খান (Emdadaul Alam Khan)</p>
+      <div class="hm">
+        <div class="hm-photo" id="headmasterPhoto"><span class="ic">👤</span><span>প্রধান শিক্ষকের ছবি<br>শীঘ্রই যোগ করা হবে</span></div>
+        <div><strong>প্রধান শিক্ষক</strong><br>মোহাম্মদ এমদাদুল আলম খান<br><span style="color:var(--muted)">Emdadaul Alam Khan</span></div>
+      </div>
       <div class="facts">
         <div class="fact"><div class="k">শ্রেণি</div><div class="v">ষষ্ঠ – দশম</div></div>
         <div class="fact"><div class="k">অবস্থান</div><div class="v">ফরিদপুর</div></div>
-        <div class="fact"><div class="k">প্রধান শিক্ষক: মোহাম্মদ এমদাদুল আলম খান (Emdadaul Alam Khan)</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
+        <div class="fact"><div class="k">প্রধান শিক্ষক</div><div class="v">মোহাম্মদ এমদাদুল আলম খান</div></div>
         <div class="fact"><div class="k">EIIN নম্বর</div><div class="v">108736</div></div>
       </div>
     </div>
@@ -307,22 +319,29 @@
             <p class="err-text" id="err-guardianName">অভিভাবকের নাম লিখুন।</p>
           </div>
           <div class="field">
-            <label for="mobile">অভিভাবকের মোবাইল: 01719284916<span class="req">*</span></label>
+            <label for="mobile">অভিভাবকের মোবাইল <span class="req">*</span></label>
             <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="01XXXXXXXXX">
-            <p class="hint">১১ অঙ্কের মোবাইল: 01719284916</p>
-            <p class="err-text" id="err-mobile">সঠিক ১১ অঙ্কের মোবাইল: 01719284916</p>
+            <p class="hint">১১ অঙ্কের মোবাইল নম্বর দিন।</p>
+            <p class="err-text" id="err-mobile">সঠিক ১১ অঙ্কের মোবাইল নম্বর দিন।</p>
           </div>
         </div>
 
         <div class="field">
-          <label for="address">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)<span class="req">*</span></label>
+          <label for="address">ঠিকানা <span class="req">*</span></label>
           <textarea id="address" name="address" placeholder="গ্রাম / মহল্লা, ইউনিয়ন / ওয়ার্ড, উপজেলা, জেলা"></textarea>
-          <p class="err-text" id="err-address">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)</p>
+          <p class="err-text" id="err-address">ঠিকানা লিখুন।</p>
         </div>
 
         <div class="field">
           <label for="prevSchool">পূর্ববর্তী স্কুলের নাম</label>
           <input id="prevSchool" name="prevSchool" type="text" placeholder="আগে যে স্কুলে পড়তেন (থাকলে)">
+        </div>
+
+        <div class="field">
+          <label for="studentPhoto">শিক্ষার্থীর ছবি</label>
+          <input id="studentPhoto" name="studentPhoto" type="file" accept="image/*">
+          <p class="hint">পাসপোর্ট সাইজের ছবি আপলোড করুন (ঐচ্ছিক)।</p>
+          <img id="photoPreview" alt="শিক্ষার্থীর ছবির প্রিভিউ">
         </div>
 
         <div class="note-box">
@@ -354,8 +373,8 @@
         <tr><td class="k">জন্ম তারিখ</td><td class="v" id="invDob"></td></tr>
         <tr><td class="k">শ্রেণি</td><td class="v" id="invClass"></td></tr>
         <tr><td class="k">অভিভাবকের নাম</td><td class="v" id="invGuardian"></td></tr>
-        <tr><td class="k">মোবাইল: 01719284916</td><td class="v" id="invMobile"></td></tr>
-        <tr><td class="k">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)</td><td class="v" id="invAddress"></td></tr>
+        <tr><td class="k">অভিভাবকের মোবাইল</td><td class="v" id="invMobile"></td></tr>
+        <tr><td class="k">ঠিকানা</td><td class="v" id="invAddress"></td></tr>
         <tr id="invPrevRow"><td class="k">পূর্ববর্তী স্কুল</td><td class="v" id="invPrev"></td></tr>
         <tr><td class="k">ভর্তি ফি</td><td class="v">৳২০০</td></tr>
         <tr><td class="k">সেশন চার্জ</td><td class="v">৳২,৩০০</td></tr>
@@ -386,14 +405,28 @@
     </div>
   </section>
 
+
+  <!-- গ্যালারি -->
+  <section id="gallery">
+    <div class="sec-head"><span class="bar"></span><h2>স্কুল গ্যালারি</h2></div>
+    <div class="card">
+      <div class="gallery">
+        <div class="photo-ph"><span class="ic">🏫</span><span>স্কুল ভবনের ছবি<br>শীঘ্রই যোগ করা হবে</span></div>
+        <div class="photo-ph"><span class="ic">📚</span><span>শ্রেণিকক্ষের ছবি<br>শীঘ্রই যোগ করা হবে</span></div>
+        <div class="photo-ph"><span class="ic">🎓</span><span>শিক্ষার্থীদের ছবি<br>শীঘ্রই যোগ করা হবে</span></div>
+        <div class="photo-ph"><span class="ic">🏆</span><span>অনুষ্ঠানের ছবি<br>শীঘ্রই যোগ করা হবে</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- যোগাযোগ -->
   <section id="contact">
     <div class="sec-head"><span class="bar"></span><h2>যোগাযোগ</h2></div>
     <div class="card">
       <div class="facts" style="margin-top:0">
-        <div class="fact"><div class="k">ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)</div><div class="v">নদী গবেষণা ইনস্টিটিউট বিদ্যানিকেতন, ফরিদপুর</div></div>
-        <div class="fact"><div class="k">মোবাইল: 01719284916</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
-        <div class="fact"><div class="k">ই-মেইল: ngib108736@gmail.com</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
+        <div class="fact"><div class="k">ঠিকানা</div><div class="v">হরোকান্দি, ফরিদপুর সদর, ফরিদপুর</div></div>
+        <div class="fact"><div class="k">মোবাইল</div><div class="v">01719284916</div></div>
+        <div class="fact"><div class="k">ই-মেইল</div><div class="v">ngib108736@gmail.com</div></div>
         <div class="fact"><div class="k">অফিস সময়</div><div class="v placeholder">— শীঘ্রই যোগ করা হবে —</div></div>
       </div>
     </div>
@@ -514,8 +547,8 @@
       "জন্ম তারিখ     : " + lastInvoice.dob,
       "শ্রেণি         : " + lastInvoice.cls,
       "অভিভাবকের নাম : " + lastInvoice.guardian,
-      "মোবাইল: 01719284916
-      "ঠিকানা: হরোকান্দি, ফরিদপুর সদর, ফরিদপুর (Harokandi, Faridpur Sadar, Faridpur)
+      "অভিভাবকের মোবাইল: " + lastInvoice.mobile,
+      "ঠিকানা: " + lastInvoice.address,
     ];
     if (lastInvoice.prev) lines.push("পূর্ববর্তী স্কুল : " + lastInvoice.prev);
     lines.push(
@@ -561,6 +594,12 @@
     form.reset();
     document.getElementById("invoiceSection").style.display = "none";
     document.getElementById("admission").scrollIntoView({behavior:"smooth"});
+  });
+
+  document.getElementById("studentPhoto").addEventListener("change", function(e){
+    var f=e.target.files[0], img=document.getElementById("photoPreview");
+    if(f){ img.src=URL.createObjectURL(f); img.style.display="block"; }
+    else { img.removeAttribute("src"); img.style.display="none"; }
   });
 </script>
 </body>
