@@ -358,7 +358,7 @@
     <div class="sec-head"><span class="bar"></span><h2>আপনার ইনভয়েস</h2></div>
     <div class="success-msg">
       <span class="tick" aria-hidden="true">🎉</span>
-      <div><strong>আবেদন তৈরি হয়েছে!</strong> নিচের Application No ও ইনভয়েসটি ডাউনলোড করে সংরক্ষণ করুন। ভর্তি সম্পন্ন করতে নিচের bKash নম্বরে টাকা পাঠিয়ে TrxID বসান।</div>
+      <div><strong>আবেদন তৈরি হয়েছে!</strong> নিচের Application No ও ইনভয়েসটি ডাউনলোড করে সংরক্ষণ করুন। ভর্তি সম্পন্ন করতে নিচের bKash নম্বরে টাকা পাঠিয়ে TrxID বসান।<br><span id="emailStatus" style="font-weight:600"></span></div>
     </div>
     <div class="invoice" id="invoiceCard">
       <div class="inv-head">
@@ -457,6 +457,47 @@
 
   document.getElementById("year").textContent = toBn(new Date().getFullYear());
 
+
+  // আবেদন স্কুলের ই-মেইলে পাঠানো (FormSubmit)
+  var SCHOOL_EMAIL = "ngib108736@gmail.com";
+  function sendToSchool(subject, fields, statusEl){
+    var payload = {"_subject": subject, "_template": "table", "_captcha": "false"};
+    for (var k in fields) payload[k] = fields[k];
+    if (statusEl) statusEl.textContent = "📧 আবেদনটি স্কুলের ই-মেইলে পাঠানো হচ্ছে...";
+    return fetch("https://formsubmit.co/ajax/" + SCHOOL_EMAIL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(res){
+        var ok = res && (res.success === "true" || res.success === true);
+        if (statusEl) statusEl.textContent = ok
+          ? "✅ আবেদনটি স্কুলের ই-মেইলে পাঠানো হয়েছে।"
+          : "⚠️ ই-মেইলে পাঠানো যায়নি — ইনভয়েসটি ডাউনলোড করে অফিসে দেখান।";
+        return ok;
+      }).catch(function(){
+        if (statusEl) statusEl.textContent = "⚠️ ইন্টারনেট সমস্যায় ই-মেইলে পাঠানো যায়নি — ইনভয়েসটি ডাউনলোড করে অফিসে দেখান।";
+        return false;
+      });
+  }
+  function applicationFields(inv){
+    return {
+      "Application No": inv.appNo,
+      "আবেদনের তারিখ": inv.date,
+      "শিক্ষার্থীর নাম": inv.student,
+      "জন্ম তারিখ": inv.dob,
+      "শ্রেণি": inv.cls,
+      "অভিভাবকের নাম": inv.guardian,
+      "অভিভাবকের মোবাইল": inv.mobile,
+      "ঠিকানা": inv.address,
+      "পূর্ববর্তী স্কুল": inv.prev || "—",
+      "ভর্তি ফি": "২০০ টাকা",
+      "সেশন চার্জ": "২,৩০০ টাকা",
+      "সর্বমোট": "২,৫০০ টাকা",
+      "bKash TrxID": inv.trxId || "এখনো দেওয়া হয়নি"
+    };
+  }
+
   var form = document.getElementById("admissionForm");
   var lastInvoice = null;
 
@@ -526,6 +567,9 @@
 
     var sec = document.getElementById("invoiceSection");
     sec.style.display = "block";
+    sendToSchool("নতুন ভর্তি আবেদন: " + lastInvoice.student + " (" + appNo + ")",
+                 applicationFields(lastInvoice),
+                 document.getElementById("emailStatus"));
     sec.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
@@ -583,6 +627,8 @@
     var box = document.getElementById("trxPending");
     box.textContent = "⏳ পেমেন্ট যাচাইয়ের অপেক্ষায় — TrxID: " + trx + "। স্কুল অফিস যাচাই করে ভর্তি নিশ্চিত করবে। ইনভয়েসটি ডাউনলোড করে সংরক্ষণ করুন।";
     box.classList.add("show");
+    if (lastInvoice) sendToSchool("bKash TrxID জমা: " + lastInvoice.student + " (" + lastInvoice.appNo + ")",
+                                  applicationFields(lastInvoice), null);
     box.scrollIntoView({behavior:"smooth", block:"center"});
   });
   document.getElementById("trxId").addEventListener("input", function(){
